@@ -49,7 +49,8 @@ class CliTest(unittest.TestCase):
                     target = Path(folder) / "nested" / f"{example}.yaml"
                     result = invoke(source, target)
                     self.assertEqual(result.returncode, 0, result.stderr)
-                    self.assertEqual(target.read_text(encoding="utf-8"), expected)
+                    contents = target.read_text(encoding="utf-8")
+                    self.assertEqual(contents, expected)
 
     def test_invalid_input_keeps_the_previous_output(self):
         with tempfile.TemporaryDirectory() as folder:
