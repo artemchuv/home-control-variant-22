@@ -1,0 +1,32 @@
+start: declaration* value
+
+declaration: _LET NAME "=" value
+?value: DECIMAL              -> number
+      | STRING               -> string
+      | array
+      | mapping
+      | "^[" sum "]"
+
+array: "(" [value ("," value)*] ")"
+mapping: "@{" pair* "}"
+pair: NAME "=" value ";"
+
+?sum: sum "+" product        -> add
+    | sum "-" product        -> subtract
+    | product
+?product: product "*" atom   -> multiply
+        | atom
+?atom: DECIMAL               -> number
+     | INTEGER               -> number
+     | NAME "(" sum ")"      -> call
+     | NAME                  -> reference
+     | "(" sum ")"
+
+_LET: /let(?![A-Za-z0-9])/
+NAME: /[A-Za-z][A-Za-z0-9]*/
+DECIMAL: /[0-9]*\.[0-9]+/
+INTEGER: /[0-9]+/
+STRING: /'[^'\r\n]*'/
+
+%import common.WS
+%ignore WS
