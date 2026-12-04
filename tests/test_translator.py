@@ -21,6 +21,9 @@ class TranslatorTest(unittest.TestCase):
         self.assertEqual(translate("12.50"), 12.5)
         self.assertEqual(translate("''"), "")
 
+    def test_decimal_accepts_unicode_digits(self):
+        self.assertEqual(translate("١.٥"), 1.5)
+
     def test_declarations_and_operators(self):
         text = """
             let base = 9.0

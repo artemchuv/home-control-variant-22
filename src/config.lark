@@ -24,7 +24,7 @@ pair: NAME "=" value ";"
 
 _LET: /let(?![A-Za-z0-9])/
 NAME: /[A-Za-z][A-Za-z0-9]*/
-DECIMAL: /[0-9]*\.[0-9]+/
+DECIMAL: /\d*\.\d+/
 INTEGER: /[0-9]+/
 STRING: /'[^'\r\n]*'/
 
